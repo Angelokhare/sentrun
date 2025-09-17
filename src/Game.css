@@ -1,0 +1,345 @@
+.game {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+    background-color: #ffe7e9; /* fills gaps */
+    overflow: hidden;
+    /* position: relative; */
+  }
+  img {
+    -webkit-user-drag: none;  /* Prevent drag */
+    user-drag: none;
+    -webkit-touch-callout: none; /* Prevent long-press menu on iOS Safari */
+    -webkit-user-select: none;
+    user-select: none;
+    pointer-events: none; /* Makes image not respond to touches */
+  }
+  /* Container that resizes with the background image */
+  .background-container {
+    position: relative;
+    display: inline-block;   /* shrink-wrap to image */
+    max-width: 100%;
+    max-height: 100%;
+    /* overflow: hidden; */
+  }
+  
+  /* Background image is fully visible */
+  .background {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  
+  /* Runner sticks to bottom of the background-container */
+  .runner {
+    position: absolute;
+    left: 40px;
+    bottom: 0;
+    width:85px;
+    /* margin-top: 10px; */
+    margin-bottom: 10px;
+    height: auto;
+    z-index: 1;
+    pointer-events: none;
+  }
+  
+  /* Coins also stick to background bottom */
+  .coin {
+    position: absolute;
+    bottom: 0;
+    margin-bottom: 20px;
+    width: 40px;
+    /* height: 30px; */
+    z-index: 1;
+  }
+
+  .hydrant{
+    position: absolute;
+    bottom: 0;
+    margin-bottom: 3px;
+    width: 70px;
+    /* height: 30px; */
+    z-index: 1;
+  }
+
+  .background,
+.runner {
+  -webkit-user-drag: none;      /* Safari/Chrome: prevent drag */
+  -webkit-touch-callout: none;  /* iOS Safari: prevent long-press menu */
+  -webkit-user-select: none;    /* Prevent text selection */
+  user-select: none;
+  pointer-events: none;         /* Don’t react to clicks/taps */
+}
+
+.coin {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  /* No pointer-events: none; here, so coins can still be tapped if needed */
+}
+
+.hydrant{
+        -webkit-user-drag: none;
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
+        /* No pointer-events: none; here, so coins can still be tapped if needed */
+  }
+
+  /* Loading screen */
+  .loading-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #fc698e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+  }
+  
+  .rotating {
+    width: 140px;
+    height: 140px;
+    animation: rotation 1.5s linear infinite;
+  }
+  @keyframes rotation {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+
+
+
+  .background-container {
+    position: relative; /* allow absolute positioning inside */
+  }
+  
+  .background-container.blurred {
+    filter: blur(5px);
+    pointer-events: none; /* prevent interaction with blurred background */
+  }
+  
+  .start-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 999; /* make sure it’s above everything */
+  }
+  
+  .start-button {
+    background: green;
+    color: white;
+    font-size: 18px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+/* Centered overlay for game over */
+.gameover-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 10;
+    color: red;
+  }
+  
+  .gameover-overlay h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+  }
+  
+  .restart-button {
+    padding: 12px 24px;
+    font-size: 20px;
+    background-color: black;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  
+  .restart-button:hover {
+    background-color: grey
+  }
+
+  .scoreboard {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    z-index: 10;
+    color: #000;
+    font-family: monospace;
+  }
+  
+  .score {
+    font-size: 24px;
+    font-weight: bold;
+  }
+  
+  .title-container {
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    z-index: 10;
+  }
+  
+  .game-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #000;
+  }
+  
+  
+/* === Footer === */
+.footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background-color: #000;
+    color: #fff;
+    text-align: center;
+    font-weight: 600;
+    padding: 12px 0;
+    font-size: 16px;
+    user-select: none;
+    box-shadow: 0 -2px 6px rgba(29, 21, 44, 0.1);
+    z-index: 100;
+  }
+  .footer a {
+    color: #fc698e;
+    text-decoration: none;
+  }
+
+  
+  .game-logo {
+    width: 40px;
+    /* height: 40px; */
+    object-fit: contain;
+    border-radius: 8px;
+  }
+
+
+/* === Fail popup overlay === */
+.fail-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    pointer-events: auto;
+  }
+  
+  /* Fail popup content */
+  
+  @keyframes zoomInOutSharp {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.8); } /* shrink */
+    100% { transform: scale(1.2); } /* grow */
+  }
+
+
+.fail-content {
+    position: relative;
+    background: #fff;
+    padding: 40px 20px 20px 20px;
+    border-radius: 16px;
+    text-align: center;
+    max-width: 90vw;
+    margin: -18vw;
+    max-height: 90vh;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    overflow: auto;
+    pointer-events: auto;
+    
+}
+
+p {
+    animation: zoomInOutSharp 0.8s linear infinite alternate;
+  }
+  
+
+.fail-image {
+    max-width: 80vw;
+    width: 400px;
+    height: auto;
+    margin-bottom: 20px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Center the Try Again button */
+.fail-content .reset-button {
+    display: block;
+    margin: 0 auto;
+    padding: 12px 24px;
+    border: 2px solid #000;
+    border-radius: 10px;
+    background-color: #000;
+    color: #fff;
+    font-weight: bold;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .fail-content .reset-button:hover {
+    background-color: #fff;
+    border: 2px solid #000;
+    color: #000;
+  
+  
+  }
+
+
+
+.reset-button {
+  padding: 10px 30px;
+  font-size: 16px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+  
+/* 📱 Mobile responsive adjustments */
+@media (max-width: 550px) {
+    .runner {
+        width: 55px;
+      }
+      
+      /* Coins also stick to background bottom */
+      .coin {
+        width: 25px;
+      }
+
+      .hydrant{
+        width: 50px;
+      }
+
+    }
+  
